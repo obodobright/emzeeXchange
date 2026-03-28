@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-03-28T10:00:00.000Z",
+  "whatsappNumber": "2348137120806",
+  "coins": [
+    {
+      "id": "btc",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "buyRate": 185500000,
+      "sellRate": 182200000
+    },
+    {
+      "id": "usdt",
+      "symbol": "USDT",
+      "name": "Tether",
+      "buyRate": 1625,
+      "sellRate": 1580
+    },
+    {
+      "id": "eth",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "buyRate": 6850000,
+      "sellRate": 6720000
+    }
+  ]
+}
