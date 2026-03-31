@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
+import Provider from "./provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,12 +21,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <Provider>
+  <html lang="en" className={inter.variable}>
       <body className="font-sans">
-        <Header />
         <main>{children}</main>
-        <Footer />
       </body>
     </html>
+
+    </Provider>
+    
   );
 }

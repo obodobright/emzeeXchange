@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { Coin } from "@/lib/adminTypes";
 import type { CoinRate } from "@/lib/types";
 
 const icons: Record<string, string> = {
@@ -9,7 +10,7 @@ const icons: Record<string, string> = {
 };
 
 type SupportedCoinsProps = {
-  coins: CoinRate[];
+  coins: Coin[];
 };
 
 export function SupportedCoins({ coins }: SupportedCoinsProps) {
@@ -22,7 +23,7 @@ export function SupportedCoins({ coins }: SupportedCoinsProps) {
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
           {coins.map((coin) => (
-            <Card key={coin.id} className="group text-center">
+            <Card key={coin._id} className="group text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-2xl transition group-hover:from-cyan-950/50 group-hover:to-slate-900">
                 {icons[coin.symbol] ?? "◆"}
               </div>

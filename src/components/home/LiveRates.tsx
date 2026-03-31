@@ -5,11 +5,11 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import type { CoinRate } from "@/lib/types";
 import { formatNgn } from "@/lib/rates";
+import { Rate } from "@/lib/adminTypes";
 
 type LiveRatesProps = {
-  coins: CoinRate[];
+  coins: Rate[];
   updatedAt: string;
 };
 
@@ -22,11 +22,11 @@ function parseAmount(raw: string): number {
 
 export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
   const [amount, setAmount] = useState("1");
-  const [coinId, setCoinId] = useState(coins[0]?.id ?? "btc");
+  const [coinId, setCoinId] = useState(coins[0]?.coin.coingeckoId ?? "btc");
   const [flow, setFlow] = useState<Flow>("sell");
   const [isPending, startTransition] = useTransition();
 
-  const selected = useMemo(() => coins.find((c) => c.id === coinId) ?? coins[0], [coins, coinId]);
+  const selected = useMemo(() => coins.find((c) => c.coin.coingeckoId === coinId) ?? coins[0], [coins, coinId]);
 
   const ngnEstimate = useMemo(() => {
     const amt = parseAmount(amount);
@@ -38,10 +38,11 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
   const handleRefresh = () => {
     startTransition(() => {
       // Simulated refresh — data is static for V1
-      setAmount((a) => a);
+      setAmount("1");
     });
   };
 
+  
   const updatedLabel = new Date(updatedAt).toLocaleString("en-NG", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -69,10 +70,10 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
             </thead>
             <tbody>
               {coins.map((c) => (
-                <tr key={c.id} className="border-b border-surface-border/60 transition hover:bg-white/[0.02]">
+                <tr key={c._id} className="border-b border-surface-border/60 transition hover:bg-white/[0.02]">
                   <td className="px-6 py-4">
-                    <span className="font-semibold text-white">{c.name}</span>
-                    <span className="ml-2 text-slate-500">{c.symbol}</span>
+                    <span className="font-semibold text-white">{c.coin.name}</span>
+                    <span className="ml-2 text-slate-500">{c.coin.symbol}</span>
                   </td>
                   <td className="px-6 py-4 text-emerald-400/90">{formatNgn(c.buyRate)}</td>
                   <td className="px-6 py-4 text-cyan-300/90">{formatNgn(c.sellRate)}</td>
@@ -103,7 +104,7 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
               label="Coin"
               value={coinId}
               onChange={(e) => setCoinId(e.target.value)}
-              options={coins.map((c) => ({ value: c.id, label: `${c.symbol} — ${c.name}` }))}
+              options={coins.map((c) => ({ value: c.coin.coingeckoId ??"", label: `${c.coin.symbol} — ${c.coin.name}` }))}
             />
             <Input label="Amount (crypto)" type="text" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="e.g. 0.5" />
             <div className="space-y-2">

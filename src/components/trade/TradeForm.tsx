@@ -8,9 +8,10 @@ import { Select } from "@/components/ui/Select";
 import type { CoinRate } from "@/lib/types";
 import { formatNgn } from "@/lib/rates";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { Coin, Rate } from "@/lib/adminTypes";
 
 type TradeFormProps = {
-  coins: CoinRate[];
+  coins: Rate[];
 };
 
 function parseAmount(raw: string): number {
@@ -19,12 +20,13 @@ function parseAmount(raw: string): number {
 }
 
 export function TradeForm({ coins }: TradeFormProps) {
-  const [coinId, setCoinId] = useState(coins[0]?.id ?? "");
+  const [coinId, setCoinId] = useState(coins[0]?.coin.coingeckoId ?? "btc");
+  
   const [amount, setAmount] = useState("");
   const [flow, setFlow] = useState<"sell" | "buy">("sell");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const selected = useMemo(() => coins.find((c) => c.id === coinId) ?? coins[0], [coins, coinId]);
+  const selected = useMemo(() => coins.find((c) => c.coin.coingeckoId === coinId) ?? coins[0], [coins, coinId]);
 
   const ngn = useMemo(() => {
     const amt = parseAmount(amount);
@@ -34,12 +36,12 @@ export function TradeForm({ coins }: TradeFormProps) {
 
   const waUrl = useMemo(() => {
     const amt = parseAmount(amount);
-    const sym = selected?.symbol ?? "";
+    const sym = selected?.coin.symbol ?? "";
     const amtLabel = amt > 0 ? String(amt) : "(amount)";
     const action = flow === "sell" ? "sell" : "buy";
     const msg = `Hello, I want to ${action} ${amtLabel} ${sym}. Please confirm the rate and next steps.`;
     return buildWhatsAppUrl(msg);
-  }, [amount, flow, selected?.symbol]);
+  }, [amount, flow, selected?.coin.symbol]);
 
   const handleWhatsApp = () => {
     setIsSubmitting(true);
@@ -59,7 +61,7 @@ export function TradeForm({ coins }: TradeFormProps) {
           label="Coin"
           value={coinId}
           onChange={(e) => setCoinId(e.target.value)}
-          options={coins.map((c) => ({ value: c.id, label: `${c.symbol} — ${c.name}` }))}
+          options={coins.map((c) => ({ value: c.coin.coingeckoId ?? "", label: `${c.coin.symbol} — ${c.coin.name}` }))}
         />
         <Input
           label="Amount (crypto)"

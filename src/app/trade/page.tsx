@@ -1,12 +1,17 @@
+"use client";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { TradeForm } from "@/components/trade/TradeForm";
-import { getRates } from "@/lib/rates";
+import {  useFetchRate } from "@/components/hooks";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 export default function TradePage() {
-  const { coins } = getRates();
+  const {rates:newRate} = useFetchRate()
 
   return (
+    <>
+    <Header />
     <div className="py-16 sm:py-24">
       <Container>
         <nav className="mb-10 text-sm text-slate-500">
@@ -14,8 +19,10 @@ export default function TradePage() {
             ← Back to home
           </Link>
         </nav>
-        <TradeForm coins={coins} />
+        <TradeForm coins={newRate ?? []} />
       </Container>
     </div>
+    <Footer />
+    </>
   );
 }
