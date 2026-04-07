@@ -7,10 +7,8 @@ import { LiveRates } from "@/components/home/LiveRates";
 import { getRates } from "@/lib/rates";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { fetchCoins, fetchRates } from "@/lib/adminApi";
-import { Coin, Rate } from "@/lib/adminTypes";
-import { useEffect, useState } from "react";
 import { useFetchCoins, useFetchRate } from "@/components/hooks";
+
 
 export default function HomePage() {
   const {  updatedAt } = getRates();
@@ -31,3 +29,5 @@ const {rates:newRate} = useFetchRate()
     </>
   );
 }
+
+

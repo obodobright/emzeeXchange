@@ -7,7 +7,6 @@ import type {
 
 const TOKEN_KEY = "admin_token";
 
-console.log(process.env.NEXT_PUBLIC_BACKEND_URL,"the env")
 function getBaseUrl() {
   return (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000").replace(/\/$/, "");
 }
