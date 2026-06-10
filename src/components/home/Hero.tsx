@@ -22,11 +22,10 @@ export function Hero() {
           Serving Nigeria · WhatsApp settlement
         </p>
         <h1 className="animate-slide-up mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Buy & Sell Crypto Instantly in Nigeria
+          Buy & Sell BTC, USDT & ETH in Nigeria Instantly
         </h1>
         <p className="animate-slide-up mx-auto mt-6 max-w-2xl text-lg text-slate-400 [animation-delay:80ms] sm:text-xl">
-          Fast payouts, trusted service. Get live rates, then complete your trade in minutes on WhatsApp — no complicated
-          dashboards.
+          Fast NGN payouts, competitive rates, and trusted WhatsApp settlement for BTC, USDT, and ETH. Get a quote in minutes and trade with confidence.
         </p>
         <div className="animate-slide-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:120ms]">
           <a href={heroCta} target="_blank" rel="noopener noreferrer" className={ctaClassName}>

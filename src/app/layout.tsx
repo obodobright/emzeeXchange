@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Provider from "./provider";
 
@@ -12,39 +13,42 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emzee-xchange.vercel.app"),
+  metadataBase: new URL("https://emzee.exchange"),
 
   title: {
-    default: "Emzee Xchange - Fast & Secure Crypto Exchange Platform",
+    default: "Buy BTC, USDT & ETH in Nigeria | Fast Crypto Exchange | Emzee Xchange",
     template: "%s | Emzee Xchange",
   },
 
   description:
-    "Emzee Xchange is a fast, secure, and reliable cryptocurrency exchange platform. Buy, sell, and swap Bitcoin, Ethereum, and other digital assets at the best rates with seamless transactions.",
+    "Buy and sell BTC, USDT and ETH in Nigeria at competitive NGN rates. Fast, secure crypto exchange with WhatsApp support, instant quotes, and trusted settlement.",
 
   keywords: [
-    "crypto exchange",
-    "buy bitcoin",
-    "sell crypto",
-    "swap crypto",
-    "cryptocurrency trading",
-    "bitcoin exchange Nigeria",
-    "secure crypto platform",
-    "fast crypto transactions",
+    "buy bitcoin in nigeria",
+    "sell usdt in nigeria",
+    "buy usdt nigeria",
+    "buy eth nigeria",
+    "crypto exchange nigeria",
+    "btc to ngn",
+    "usdt to ngn",
+    "eth to ngn",
+    "fast crypto exchange nigeria",
+    "secure crypto exchange",
+    "whatsapp crypto trade",
   ],
 
   openGraph: {
-    title: "Emzee Xchange - Fast & Secure Crypto Exchange",
+    title: "Buy BTC, USDT & ETH in Nigeria | Emzee Xchange",
     description:
-      "Trade cryptocurrencies بسهولة with Emzee Xchange. Enjoy fast transactions, secure wallet integration, and the best exchange rates.",
-    url: "https://emzee-xchange.vercel.app",
+      "Fast, secure crypto exchange in Nigeria. Get live NGN rates for BTC, USDT and ETH, then complete your trade with trusted WhatsApp support.",
+    url: "https://emzee.exchange/",
     siteName: "Emzee Xchange",
     images: [
       {
-        url: "/og-image.png", // replace with your actual image
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Emzee Xchange Crypto Platform",
+        alt: "Emzee Xchange crypto exchange platform for Nigeria",
       },
     ],
     locale: "en_US",
@@ -53,9 +57,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Emzee Xchange - Crypto Exchange Platform",
+    title: "Buy BTC, USDT & ETH in Nigeria | Emzee Xchange",
     description:
-      "Buy, sell, and swap crypto instantly with Emzee Xchange. Secure, fast, and reliable.",
+      "Fast, secure crypto exchange in Nigeria with live NGN rates and WhatsApp trade support.",
     images: ["/og-image.png"],
   },
 
@@ -65,8 +69,20 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "https://emzee-xchange.vercel.app",
+    canonical: "https://emzee.exchange/",
   },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Emzee Xchange",
+  url: "https://emzee.exchange/",
+  logo: "https://emzee.exchange/logo1.png",
+  description:
+    "Emzee Xchange is a fast, secure crypto exchange in Nigeria for BTC, USDT and ETH with competitive NGN rates.",
+  areaServed: "Nigeria",
+  sameAs: ["https://emzee.exchange/"],
 };
 
 export default function RootLayout({
@@ -76,13 +92,18 @@ export default function RootLayout({
 }>) {
   return (
     <Provider>
-  <html lang="en" className={inter.variable}>
-      <body className="font-sans">
-        <main>{children}</main>
-      </body>
-    </html>
-
+      <html lang="en" className={inter.variable}>
+        <body className="font-sans">
+          <main>{children}</main>
+          <Script
+            id="organization-schema"
+            type="application/ld+json"
+            strategy="afterInteractive"
+          >
+            {JSON.stringify(organizationSchema)}
+          </Script>
+        </body>
+      </html>
     </Provider>
-    
   );
 }
