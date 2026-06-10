@@ -84,9 +84,12 @@ export function RatesPanel({
     <Card>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-white">Rates</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-white">Trading rates</h2>
+            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.25em] text-cyan-100">Manual</span>
+          </div>
           <p className="mt-1 text-sm text-slate-500">
-            Set manual buy/sell rates (NGN per 1 unit) for a given date.
+            Set NGN buy/sell pricing for your desk after comparing the live reference rates above.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -95,6 +98,10 @@ export function RatesPanel({
             Refresh
           </Button>
         </div>
+      </div>
+
+      <div className="mt-4 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 px-4 py-3 text-sm text-cyan-50/90">
+        Use the live CoinGecko reference above as your benchmark while entering manual rates for the selected day.
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -107,19 +114,19 @@ export function RatesPanel({
           onChange={(e) => {
             const raw = e.target.value.replace(/[^0-9.]/g, "");
             setBuyRate(formatNumber(raw));
-        }}
-          // onChange={(e) => setBuyRate(e.target.value)}
+          }}
+        // onChange={(e) => setBuyRate(e.target.value)}
         />
         <Input
-        onChange={(e) => {
-          const raw = e.target.value.replace(/[^0-9.]/g, "");
-          setSellRate(formatNumber(raw));
-      }}
+          onChange={(e) => {
+            const raw = e.target.value.replace(/[^0-9.]/g, "");
+            setSellRate(formatNumber(raw));
+          }}
           label="Sell rate (NGN)"
           placeholder="e.g. 1580"
           inputMode="decimal"
           value={sellRate}
-          // onChange={(e) => setSellRate(e.target.value)}
+        // onChange={(e) => setSellRate(e.target.value)}
         />
       </div>
 

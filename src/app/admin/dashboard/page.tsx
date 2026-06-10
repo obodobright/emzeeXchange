@@ -14,14 +14,13 @@ function today(): string {
 }
 
 export default function AdminDashboardPage() {
-  const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000").replace(/\/$/, "");
   const [coinsCount, setCoinsCount] = useState(0);
   const [ratesCount, setRatesCount] = useState(0);
   const [selectedDate, setSelectedDate] = useState(today());
   const [isBootLoading, setIsBootLoading] = useState(true);
 
   const subtitle = useMemo(
-    () => "Create coins, set manual buy/sell rates, and use CoinGecko as a reference.",
+    () => "Monitor live market reference data and set manual buy/sell rates in a crypto-desk style workspace.",
     []
   );
 
@@ -52,8 +51,12 @@ export default function AdminDashboardPage() {
             />
           </div>
 
-          <div className="grid gap-6">
-            <CoinsPanel />
+          <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr] xl:items-start">
+            <div className="space-y-6">
+              <CoinsPanel />
+              <CoinGeckoPanel />
+            </div>
+
             <RatesPanel
               onCountsChange={({ coinsCount: cc, ratesCount: rc, date }) => {
                 setCoinsCount(cc);
@@ -61,7 +64,6 @@ export default function AdminDashboardPage() {
                 setSelectedDate(date);
               }}
             />
-            <CoinGeckoPanel />
           </div>
         </div>
       </AdminShell>

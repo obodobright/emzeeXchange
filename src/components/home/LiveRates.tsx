@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { formatNgn } from "@/lib/rates";
+import { fetchLiveMarketQuotes, type LiveQuote } from "@/lib/market";
 import { Rate } from "@/lib/adminTypes";
 
 type LiveRatesProps = {
@@ -14,14 +15,6 @@ type LiveRatesProps = {
 };
 
 type Flow = "sell" | "buy";
-
-type LiveRateItem = {
-  id: string;
-  name: string;
-  symbol: string;
-  price: number;
-  change24h: number;
-};
 
 function parseAmount(raw: string): number {
   const n = parseFloat(raw.replace(/,/g, ""));
@@ -33,11 +26,10 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
   const [coinId, setCoinId] = useState(coins[0]?.coin.coingeckoId ?? "btc");
   const [flow, setFlow] = useState<Flow>("sell");
   const [isPending, startTransition] = useTransition();
-  const [liveRates, setLiveRates] = useState<LiveRateItem[]>([]);
+  const [liveRates, setLiveRates] = useState<LiveQuote[]>([]);
   const [isLoadingLive, setIsLoadingLive] = useState(true);
   const [liveError, setLiveError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState(updatedAt);
-
   const selected = useMemo(() => coins.find((c) => c.coin.coingeckoId === coinId) ?? coins[0], [coins, coinId]);
 
   const ngnEstimate = useMemo(() => {
@@ -55,46 +47,13 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
         setIsLoadingLive(true);
         setLiveError(null);
 
-        const res = await fetch(
-          "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple&vs_currencies=ngn&include_24h_change=true",
-          { cache: "no-store" }
-        );
-
-        if (!res.ok) {
-          throw new Error("Failed to fetch the latest crypto prices");
-        }
-
-        const data = await res.json();
+        const nextRates = await fetchLiveMarketQuotes(["bitcoin", "ethereum", "ripple"], ["ngn"], "ngn");
 
         if (!isMounted) return;
 
-        const nextRates: LiveRateItem[] = [
-          {
-            id: "bitcoin",
-            name: "Bitcoin",
-            symbol: "BTC",
-            price: Number(data.bitcoin?.ngn ?? 0),
-            change24h: Number(data.bitcoin?.ngn_24h_change ?? 0),
-          },
-          {
-            id: "ethereum",
-            name: "Ethereum",
-            symbol: "ETH",
-            price: Number(data.ethereum?.ngn ?? 0),
-            change24h: Number(data.ethereum?.ngn_24h_change ?? 0),
-          },
-          {
-            id: "ripple",
-            name: "XRP",
-            symbol: "XRP",
-            price: Number(data.ripple?.ngn ?? 0),
-            change24h: Number(data.ripple?.ngn_24h_change ?? 0),
-          },
-        ];
-
         setLiveRates(nextRates);
         setLastUpdated(new Date().toISOString());
-      } catch (error) {
+      } catch {
         if (!isMounted) return;
         setLiveError("Live market data is temporarily unavailable. Prices will update automatically when the API responds.");
       } finally {
@@ -125,35 +84,9 @@ export function LiveRates({ coins, updatedAt }: LiveRatesProps) {
   const handleRefresh = () => {
     startTransition(() => {
       setAmount("1");
-      void fetch(
-        "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple&vs_currencies=ngn&include_24h_change=true",
-        { cache: "no-store" }
-      )
-        .then((res) => res.json())
-        .then((data) => {
-          setLiveRates([
-            {
-              id: "bitcoin",
-              name: "Bitcoin",
-              symbol: "BTC",
-              price: Number(data.bitcoin?.ngn ?? 0),
-              change24h: Number(data.bitcoin?.ngn_24h_change ?? 0),
-            },
-            {
-              id: "ethereum",
-              name: "Ethereum",
-              symbol: "ETH",
-              price: Number(data.ethereum?.ngn ?? 0),
-              change24h: Number(data.ethereum?.ngn_24h_change ?? 0),
-            },
-            {
-              id: "ripple",
-              name: "XRP",
-              symbol: "XRP",
-              price: Number(data.ripple?.ngn ?? 0),
-              change24h: Number(data.ripple?.ngn_24h_change ?? 0),
-            },
-          ]);
+      fetchLiveMarketQuotes(["bitcoin", "ethereum", "ripple"], ["ngn"], "ngn")
+        .then((nextRates) => {
+          setLiveRates(nextRates);
           setLastUpdated(new Date().toISOString());
           setLiveError(null);
         })
